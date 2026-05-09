@@ -1,26 +1,199 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #efe4d4;
+  --foreground: #172014;
+  --primary: #1f5f51;
+  --primary-dark: #143d34;
+  --secondary: #c96e43;
+  --secondary-dark: #84431f;
+  --muted: #5f665b;
+  --surface: rgba(255, 250, 242, 0.8);
+  --surface-strong: rgba(255, 252, 246, 0.94);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-secondary: var(--secondary);
+  --color-secondary-dark: var(--secondary-dark);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --font-sans: var(--font-space-grotesk);
+  --font-mono: var(--font-ibm-plex-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 14% 18%, rgba(31, 95, 81, 0.2), transparent 0 28%),
+    radial-gradient(circle at 88% 16%, rgba(201, 110, 67, 0.18), transparent 0 24%),
+    radial-gradient(circle at 50% 100%, rgba(31, 95, 81, 0.08), transparent 0 32%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.22) 25%, transparent 25%) 0 0 / 18px 18px,
+    linear-gradient(180deg, #fbf6ee 0%, #efe4d4 46%, #e6d8c5 100%);
+}
+
+body::before,
+body::after {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+body::before {
+  background:
+    radial-gradient(circle at 22% 24%, rgba(255, 255, 255, 0.48), transparent 0 20%),
+    radial-gradient(circle at 78% 18%, rgba(255, 255, 255, 0.28), transparent 0 18%),
+    radial-gradient(circle at 50% 100%, rgba(31, 95, 81, 0.1), transparent 0 28%);
+  filter: blur(18px);
+  opacity: 0.95;
+  animation: ambient-drift 24s ease-in-out infinite alternate;
+}
+
+body::after {
+  background-image:
+    linear-gradient(rgba(23, 32, 20, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 32, 20, 0.04) 1px, transparent 1px);
+  background-size: 120px 120px;
+  mask-image: radial-gradient(circle at center, black 0%, transparent 80%);
+  opacity: 0.4;
+}
+
+a {
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(28, 94, 76, 0.9);
+  color: #fff;
+}
+
+@layer components {
+  .page-frame {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .glass-card {
+    @apply relative isolate rounded-4xl border border-white/60 p-6 shadow-[0_24px_70px_rgba(24,35,15,0.08)] backdrop-blur-xl;
+    background: linear-gradient(180deg, rgba(255, 252, 246, 0.96) 0%, rgba(255, 246, 234, 0.82) 100%);
+  }
+
+  .ink-panel {
+    @apply relative isolate rounded-4xl border border-white/10 p-6 text-white shadow-[0_30px_80px_rgba(24,35,15,0.18)];
+    background: linear-gradient(180deg, rgba(23, 32, 20, 0.98) 0%, rgba(18, 29, 17, 0.94) 100%);
+  }
+
+  .paper-panel {
+    @apply relative isolate rounded-4xl border border-foreground/10 p-6 shadow-[0_18px_50px_rgba(24,35,15,0.07)];
+    background: linear-gradient(180deg, rgba(255, 253, 248, 0.98) 0%, rgba(255, 248, 238, 0.86) 100%);
+  }
+
+  .glass-card::after,
+  .ink-panel::after,
+  .paper-panel::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), transparent 26%, transparent 74%, rgba(255, 255, 255, 0.08));
+    opacity: 0.9;
+    z-index: -1;
+  }
+
+  .section-kicker {
+    @apply text-xs font-semibold uppercase tracking-[0.34em] text-primary/70;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-primary/10 bg-white/72 px-3 py-1 text-xs font-medium text-primary shadow-[0_10px_24px_rgba(24,35,15,0.05)] transition duration-300 hover:-translate-y-0.5 hover:border-primary/20 hover:shadow-[0_14px_28px_rgba(24,35,15,0.08)];
+  }
+
+  .soft-divider {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-foreground/12 to-transparent;
+  }
+
+  .button-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_36px_rgba(31,95,81,0.24)] transition duration-300 hover:-translate-y-0.5 hover:bg-primary-dark hover:shadow-[0_18px_42px_rgba(20,61,52,0.28)];
+  }
+
+  .button-secondary {
+    @apply inline-flex items-center justify-center rounded-full border border-foreground/12 bg-white/86 px-6 py-3 text-sm font-semibold text-foreground shadow-[0_12px_28px_rgba(24,35,15,0.06)] transition duration-300 hover:-translate-y-0.5 hover:border-primary hover:text-primary hover:shadow-[0_16px_36px_rgba(24,35,15,0.1)];
+  }
+
+  .button-dark {
+    @apply inline-flex items-center justify-center rounded-full border border-white/14 bg-white/8 px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_32px_rgba(0,0,0,0.12)] transition duration-300 hover:-translate-y-0.5 hover:bg-white/14;
+  }
+
+  .button-link {
+    @apply text-sm font-semibold text-primary transition duration-300 hover:text-primary-dark;
+  }
+
+  .surface-link {
+    @apply inline-flex items-center justify-between rounded-3xl border border-foreground/10 bg-white/72 px-4 py-3 text-base font-medium text-foreground shadow-[0_10px_24px_rgba(24,35,15,0.05)] transition duration-300 hover:-translate-y-0.5 hover:border-primary hover:text-primary hover:shadow-[0_16px_34px_rgba(24,35,15,0.09)];
+  }
+
+  .skeleton-light,
+  .skeleton-dark {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skeleton-light {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .skeleton-dark {
+    background: rgba(23, 32, 20, 0.08);
+  }
+
+  .skeleton-light::after,
+  .skeleton-dark::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+    animation: skeleton-wave 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes ambient-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate3d(1.5%, -1%, 0) scale(1.05);
+  }
+}
+
+@keyframes skeleton-wave {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body::before {
+    animation: none;
+  }
 }
